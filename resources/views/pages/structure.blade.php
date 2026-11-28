@@ -26,14 +26,7 @@
 
     <!-- HERO -->
     <section class="relative pt-40 pb-12 px-6 overflow-hidden text-center bg-slate-50 dark:bg-slate-950">
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full z-0 pointer-events-none">
-            <div class="absolute top-10 left-1/4 w-[500px] h-[500px] bg-blue-500/10 dark:bg-blue-900/20 rounded-full blur-[120px] opacity-50"></div>
-        </div>
-
         <div class="relative z-10 max-w-4xl mx-auto animate__animated animate__fadeInDown">
-            <span class="inline-block py-2 px-4 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-blue-600 dark:text-blue-400 text-xs font-bold mb-6 tracking-widest uppercase shadow-lg">
-                Organization
-            </span>
             <h1 class="text-4xl md:text-6xl font-bold text-slate-900 dark:text-white mb-6 tracking-tight">
                 Meet The <span class="text-blue-600">Team.</span>
             </h1>
@@ -54,16 +47,14 @@
                 <div class="flex justify-center mb-16 relative z-10">
                     @foreach($leaders as $leader)
                         @if($leader->position === 'komisaris')
-                            <div x-data="{ show: false }" x-intersect.once="show = true"
-                                 :class="show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'"
-                                 class="relative group transition-all duration-700">
-                                <div class="relative bg-white dark:bg-slate-800 p-7 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-700 w-72 text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-900/10 hover:border-blue-500 dark:hover:border-blue-500 cursor-pointer"
+                            <div class="relative group">
+                                <div class="relative bg-white dark:bg-slate-800 p-7 rounded-3xl shadow-md border border-slate-100 dark:border-slate-700 w-72 text-center transition-colors hover:border-blue-500 dark:hover:border-blue-500 cursor-pointer"
                                      @click="openMember({{ \Illuminate\Support\Js::from(($toMemberJs)($leader)) }})">
 
                                     <div class="relative w-28 h-28 mx-auto mb-4">
-                                        <div class="absolute -inset-1 rounded-full bg-gradient-to-br from-blue-400 to-blue-700 opacity-80 group-hover:opacity-100 transition-opacity"></div>
+                                        <div class="absolute -inset-1 rounded-full bg-gradient-to-br from-blue-400 to-blue-700"></div>
                                         <img src="{{ $leader->profile_image ? asset('storage/' . $leader->profile_image) : asset('images/default-avatar.png') }}"
-                                             class="relative w-full h-full rounded-full object-cover object-center border-4 border-white dark:border-slate-800 transform transition-transform duration-500 group-hover:scale-105">
+                                             class="relative w-full h-full rounded-full object-cover object-center border-4 border-white dark:border-slate-800">
                                         <div class="absolute -bottom-1 -right-1 w-9 h-9 rounded-full bg-blue-600 border-4 border-white dark:border-slate-800 flex items-center justify-center shadow-md z-10">
                                             <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $roleIcon($leader->position) }}"></path></svg>
                                         </div>
@@ -94,18 +85,16 @@
                         <div class="flex flex-col items-center gap-6">
                             @foreach($leaders as $leader)
                                 @if($leader->position === $pos)
-                                    <div x-data="{ show: false }" x-intersect.once="show = true"
-                                         :class="show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'"
-                                         class="relative group transition-all duration-700">
+                                    <div class="relative group">
                                         <div class="absolute left-1/2 -top-8 w-px h-8 bg-slate-300 dark:bg-slate-700 md:hidden"></div>
 
-                                        <div class="relative bg-white dark:bg-slate-800 p-6 rounded-3xl shadow-lg border border-slate-100 dark:border-slate-700 w-64 text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-blue-500 cursor-pointer"
+                                        <div class="relative bg-white dark:bg-slate-800 p-6 rounded-3xl shadow-md border border-slate-100 dark:border-slate-700 w-64 text-center transition-colors hover:border-blue-500 cursor-pointer"
                                              @click="openMember({{ \Illuminate\Support\Js::from(($toMemberJs)($leader)) }})">
 
                                             <div class="relative w-20 h-20 mx-auto mb-4">
-                                                <div class="absolute -inset-1 rounded-full bg-gradient-to-br from-blue-300 to-blue-600 opacity-70 group-hover:opacity-100 transition-opacity"></div>
+                                                <div class="absolute -inset-1 rounded-full bg-gradient-to-br from-blue-300 to-blue-600"></div>
                                                 <img src="{{ $leader->profile_image ? asset('storage/' . $leader->profile_image) : asset('images/default-avatar.png') }}"
-                                                     class="relative w-full h-full object-cover object-center rounded-full border-4 border-white dark:border-slate-800 transform group-hover:scale-105 transition-transform duration-500">
+                                                     class="relative w-full h-full object-cover object-center rounded-full border-4 border-white dark:border-slate-800">
                                                 <div class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-blue-600 border-4 border-white dark:border-slate-800 flex items-center justify-center shadow-md z-10">
                                                     <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $roleIcon($leader->position) }}"></path></svg>
                                                 </div>
@@ -127,9 +116,6 @@
         <section class="pb-32 px-6 bg-white dark:bg-slate-950">
             <div class="max-w-screen-xl mx-auto">
                 <div class="text-center mb-12">
-                    <span class="inline-block py-2 px-4 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-bold mb-4 tracking-widest uppercase">
-                        Members
-                    </span>
                     <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white">All Class Members</h2>
                 </div>
 
@@ -185,7 +171,7 @@
 
                 <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
                     <template x-for="member in filteredMembers" :key="member.id">
-                        <div class="group bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-blue-500 cursor-pointer transition-all text-center"
+                        <div class="group bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-sm hover:border-blue-500 cursor-pointer transition-colors text-center"
                              @click="openMember(member)">
                             <div class="relative w-16 h-16 mx-auto mb-3 rounded-full overflow-hidden">
                                 <img :src="member.profile_image_url"
@@ -229,7 +215,7 @@
                         <div class="w-24 h-24 rounded-full border-4 border-white dark:border-slate-900 overflow-hidden shadow-md bg-white cursor-zoom-in group relative"
                              @click.stop="lightboxImage = selectedMember.profile_image_url">
                             <img :src="selectedMember.profile_image_url"
-                                 class="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-110">
+                                 class="w-full h-full object-cover object-center">
                             <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                                 <svg class="w-8 h-8 text-white drop-shadow-md" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>

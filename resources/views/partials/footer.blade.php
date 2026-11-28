@@ -5,7 +5,7 @@
             <!-- 1. Brand & Description -->
             <div class="space-y-6">
                 <a href="{{ route('home') }}" class="flex items-center gap-3 group">
-                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-blue-500/30 group-hover:rotate-12 transition-transform duration-300">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-md group-hover:rotate-12 transition-transform duration-300">
                         C
                     </div>
                     <span class="self-center text-2xl font-bold whitespace-nowrap text-slate-900 dark:text-white tracking-tight">

@@ -52,7 +52,7 @@
                      x-transition.opacity.duration.700
                      class="absolute bottom-24 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/60 z-20">
                     <span class="text-[10px] uppercase tracking-[0.2em]">Masuk ke Beranda</span>
-                    <svg class="w-6 h-6 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
                     </svg>
                 </div>
@@ -96,8 +96,7 @@
             <h1
                 class="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 tracking-tight leading-tight animate__animated animate__fadeInUp animate__delay-1s drop-shadow-2xl">
                 Creating Memories <br>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-blue-100">Building
-                    Futures.</span>
+                Building Futures.
             </h1>
 
             <p
@@ -109,27 +108,17 @@
             <div
                 class="flex flex-col sm:flex-row gap-4 justify-center animate__animated animate__fadeInUp animate__delay-3s px-4">
                 <a href="{{ route('gallery') }}"
-                    class="group relative w-full sm:w-auto px-8 py-4 bg-blue-600 rounded-full text-white font-semibold overflow-hidden shadow-xl shadow-blue-600/30 transition-all hover:scale-105 hover:shadow-blue-600/50">
-                    <span class="relative z-10 flex items-center justify-center">
-                        Explore Gallery
-                        <svg class="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform"
-                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                        </svg>
-                    </span>
-                    <div
-                        class="absolute inset-0 h-full w-full scale-0 rounded-full transition-all duration-300 group-hover:scale-100 group-hover:bg-blue-700/50">
-                    </div>
+                    class="w-full sm:w-auto px-8 py-4 bg-blue-600 rounded-full text-white font-semibold shadow-md transition-colors hover:bg-blue-700">
+                    Explore Gallery
                 </a>
                 <a href="{{ route('structure') }}"
-                    class="w-full sm:w-auto px-8 py-4 rounded-full border border-white/30 text-white font-semibold hover:bg-white/10 backdrop-blur-md transition-all hover:border-white hover:scale-105 hover:shadow-lg flex justify-center items-center">
+                    class="w-full sm:w-auto px-8 py-4 rounded-full border border-white/30 text-white font-semibold hover:bg-white/10 backdrop-blur-md transition-colors flex justify-center items-center">
                     Our Team
                 </a>
             </div>
         </div>
 
-        <div class="absolute bottom-12 left-1/2 transform -translate-x-1/2 animate-bounce text-white/70">
+        <div class="absolute bottom-12 left-1/2 transform -translate-x-1/2 text-white/70">
             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3">
                 </path>
@@ -152,58 +141,18 @@
             <div class="w-px bg-slate-200 dark:bg-slate-700 hidden md:block h-20 self-center"></div>
             <div class="h-px bg-slate-200 dark:bg-slate-700 w-full block md:hidden"></div>
 
-            <!-- MEMBERS (DIPERBAIKI) -->
-            <div class="p-2" x-data="{ current: 0, target: {{ $totalMembers }} }">
-                <h3 class="text-4xl md:text-5xl font-bold text-blue-600 dark:text-blue-400"
-                    x-intersect.once="
-                        $nextTick(() => {
-                            const duration = 2000; // Durasi animasi 2 detik
-                            const start = 0;
-                            const end = target;
-                            let startTimestamp = null;
-                            const step = (timestamp) => {
-                                if (!startTimestamp) startTimestamp = timestamp;
-                                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-                                current = Math.floor(progress * (end - start) + start);
-                                if (progress < 1) {
-                                    window.requestAnimationFrame(step);
-                                }
-                            };
-                            window.requestAnimationFrame(step);
-                        })
-                    "
-                    x-text="current">
-                    0
-                </h3>
+            <!-- MEMBERS -->
+            <div class="p-2">
+                <h3 class="text-4xl md:text-5xl font-bold text-blue-600 dark:text-blue-400">{{ $totalMembers }}</h3>
                 <p class="text-xs md:text-sm text-slate-500 uppercase tracking-widest font-bold mt-2">Members</p>
             </div>
 
             <div class="w-px bg-slate-200 dark:bg-slate-700 hidden md:block h-20 self-center"></div>
             <div class="h-px bg-slate-200 dark:bg-slate-700 w-full block md:hidden"></div>
 
-            <!-- ALBUMS (DIPERBAIKI JUGA AGAR KONSISTEN) -->
-            <div class="p-2" x-data="{ current: 0, target: {{ $totalCategories }} }">
-                <h3 class="text-4xl md:text-5xl font-bold text-blue-600 dark:text-blue-400"
-                    x-intersect.once="
-                        $nextTick(() => {
-                            const duration = 2000;
-                            const start = 0;
-                            const end = target;
-                            let startTimestamp = null;
-                            const step = (timestamp) => {
-                                if (!startTimestamp) startTimestamp = timestamp;
-                                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-                                current = Math.floor(progress * (end - start) + start);
-                                if (progress < 1) {
-                                    window.requestAnimationFrame(step);
-                                }
-                            };
-                            window.requestAnimationFrame(step);
-                        })
-                    "
-                    x-text="current">
-                    0
-                </h3>
+            <!-- ALBUMS -->
+            <div class="p-2">
+                <h3 class="text-4xl md:text-5xl font-bold text-blue-600 dark:text-blue-400">{{ $totalCategories }}</h3>
                 <p class="text-xs md:text-sm text-slate-500 uppercase tracking-widest font-bold mt-2">Albums</p>
             </div>
 
@@ -215,60 +164,43 @@
     <!-- 4. LATEST ALBUMS -->
     <section id="gallery" class="py-32 px-6 bg-slate-50 dark:bg-slate-950">
         <div class="max-w-screen-xl mx-auto">
-            <div class="text-center mb-20" x-data="{ show: false }" x-intersect.threshold.50="show = true">
-                <div class="inline-flex items-center gap-2 mb-6">
-                    <span class="w-8 h-px bg-blue-500"></span>
-                    <span class="text-blue-600 dark:text-blue-400 text-xs font-bold tracking-[0.2em] uppercase">Gallery</span>
-                </div>
-                <h2 class="text-3xl md:text-5xl font-bold text-slate-900 dark:text-white mb-6 transition-all duration-700 transform"
-                    :class="show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'">
+            <div class="text-center mb-20">
+                <h2 class="text-3xl md:text-5xl font-bold text-slate-900 dark:text-white mb-6">
                     Captured Moments
                 </h2>
-                <div class="w-24 h-1.5 bg-blue-500 mx-auto rounded-full mb-8 transition-all duration-700 delay-100 transform"
-                    :class="show ? 'w-24 opacity-100' : 'w-0 opacity-0'"></div>
-                <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto transition-all duration-700 delay-200 transform leading-relaxed"
-                    :class="show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'">
+                <div class="w-24 h-1.5 bg-blue-500 mx-auto rounded-full mb-8"></div>
+                <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
                     A glimpse into our latest activities and unforgettable events.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                @foreach ($latestPhotos as $index => $category)
-                    <div class="group relative w-full aspect-[4/3] rounded-3xl overflow-hidden cursor-pointer transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl hover:shadow-blue-900/20 border border-slate-200 dark:border-slate-800"
-                        x-data="{ show: false }" x-intersect.threshold.20="show = true"
-                        :class="show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'"
-                        style="transition-delay: {{ $index * 100 }}ms">
+                @foreach ($latestPhotos as $category)
+                    <div class="group relative w-full aspect-[4/3] rounded-3xl overflow-hidden cursor-pointer border border-slate-200 dark:border-slate-800">
 
                         <img src="{{ asset('storage/' . $category->cover_image) }}" alt="{{ $category->name }}"
-                            class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-1000 group-hover:scale-110">
+                            class="absolute inset-0 w-full h-full object-cover object-center">
 
-                        <div
-                            class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent">
                         </div>
 
-                        <div
-                            class="absolute bottom-0 left-0 w-full p-6 md:p-8 translate-y-6 group-hover:translate-y-0 transition-transform duration-500">
-                            <div
-                                class="flex items-center gap-3 mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
-                                <span
-                                    class="bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">NEW</span>
+                        <div class="absolute bottom-0 left-0 w-full p-6 md:p-8">
+                            <div class="flex items-center gap-3 mb-4">
+                                @if ($category->created_at->gt(now()->subDays(30)))
+                                    <span
+                                        class="bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">NEW</span>
+                                @endif
                                 <span
                                     class="text-slate-200 text-xs uppercase tracking-widest font-semibold">{{ $category->created_at->format('M Y') }}</span>
                             </div>
                             <h3 class="text-2xl md:text-3xl font-bold text-white mb-3 leading-tight">
                                 {{ $category->name }}</h3>
-                            <p
-                                class="text-slate-300 text-sm line-clamp-2 mb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-200 leading-relaxed">
+                            <p class="text-slate-300 text-sm line-clamp-2 mb-6 leading-relaxed">
                                 {{ $category->description }}
                             </p>
                             <a href="{{ route('gallery') }}"
-                                class="inline-flex items-center text-blue-300 font-bold tracking-wide group-hover:text-blue-200 transition-colors">
-                                VIEW ALBUM <svg
-                                    class="w-5 h-5 ml-2 transform group-hover:translate-x-2 transition-transform"
-                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                                </svg>
+                                class="inline-flex items-center text-blue-300 font-bold tracking-wide transition-colors hover:text-blue-200">
+                                VIEW ALBUM
                             </a>
                         </div>
                     </div>
@@ -278,13 +210,8 @@
     </section>
 
     <!-- 5. QUOTE SECTION -->
-    <section class="py-32 md:py-40 relative bg-gradient-to-b from-slate-900 via-slate-950 to-blue-950 overflow-hidden flex items-center justify-center">
-        <div
-            class="absolute top-0 right-0 -mr-32 -mt-32 w-[20rem] md:w-[32rem] h-[20rem] md:h-[32rem] rounded-full bg-blue-500/10 blur-3xl">
-        </div>
-        <div class="absolute bottom-0 left-0 -ml-32 -mb-32 w-[18rem] md:w-[28rem] h-[18rem] md:h-[28rem] rounded-full bg-blue-400/5 blur-3xl"></div>
-
-        <div class="max-w-5xl mx-auto px-6 text-center relative z-10" x-data="{ show: false }" x-intersect="show = true">
+    <section class="py-32 md:py-40 relative bg-slate-950 flex items-center justify-center">
+        <div class="max-w-5xl mx-auto px-6 text-center relative z-10">
             <svg class="w-16 h-16 md:w-20 md:h-20 text-blue-400/40 mx-auto mb-8 md:mb-12" fill="currentColor"
                 viewBox="0 0 24 24">
                 <path
@@ -292,14 +219,12 @@
                 </path>
             </svg>
 
-            <h2 class="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-medium italic text-white leading-relaxed mb-8 md:mb-12 transition-all duration-1000 transform px-4"
-                :class="show ? 'opacity-100 scale-100' : 'opacity-0 scale-95'">
+            <h2 class="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-medium italic text-white leading-relaxed mb-8 md:mb-12 px-4">
                 "We are not just a class, we are a story waiting to be told. Every laugh, every challenge, every success
                 binds us closer."
             </h2>
 
-            <div class="flex items-center justify-center gap-6 transition-all duration-1000 delay-300"
-                :class="show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'">
+            <div class="flex items-center justify-center gap-6">
                 <div class="w-12 md:w-16 h-px bg-blue-400/50"></div>
                 <span class="text-blue-200 font-bold tracking-[0.2em] uppercase text-xs md:text-sm">Class
                     Representative</span>
@@ -313,10 +238,6 @@
         <div class="max-w-screen-xl mx-auto">
             <div class="flex flex-col md:flex-row justify-between items-end mb-20">
                 <div>
-                    <div class="inline-flex items-center gap-2 mb-4">
-                        <span class="w-8 h-px bg-blue-500"></span>
-                        <span class="text-blue-600 dark:text-blue-400 text-xs font-bold tracking-[0.2em] uppercase">Organization</span>
-                    </div>
                     <h2 class="text-3xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4">Meet the Leaders
                     </h2>
                     <p class="text-lg text-slate-500">The people working behind the scenes.</p>
@@ -326,19 +247,16 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
                 @foreach ($members as $member)
                     @if (in_array($member->position, ['komisaris', 'sekretaris', 'bendahara']))
-                        <div class="group bg-white dark:bg-slate-800 rounded-3xl p-8 border border-slate-100 dark:border-slate-700 shadow-lg hover:shadow-2xl hover:-translate-y-2 hover:border-blue-200 dark:hover:border-blue-800 transition-all duration-300"
-                            x-data="{ show: false }" x-intersect="show = true"
-                            :class="show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'">
+                        <div class="bg-white dark:bg-slate-800 rounded-3xl p-8 border border-slate-100 dark:border-slate-700 shadow-md">
                             <div class="flex items-center gap-6">
                                 <div
-                                    class="relative w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden border-4 border-blue-50 dark:border-blue-900 group-hover:border-blue-500 transition-colors shadow-md shrink-0">
+                                    class="relative w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden border-4 border-blue-50 dark:border-blue-900 shrink-0">
                                     <img src="{{ $member->profile_image ? asset('storage/' . $member->profile_image) : asset('images/default-avatar.png') }}"
-                                        class="w-full h-full object-cover object-center transform group-hover:scale-110 transition-transform duration-500"
+                                        class="w-full h-full object-cover object-center"
                                         alt="Leader">
                                 </div>
                                 <div>
-                                    <h3
-                                        class="text-lg md:text-xl font-bold text-slate-900 dark:text-white group-hover:text-blue-600 transition-colors">
+                                    <h3 class="text-lg md:text-xl font-bold text-slate-900 dark:text-white">
                                         {{ $member->full_name }}</h3>
                                     <span
                                         class="block text-blue-600 dark:text-blue-400 text-xs font-bold mt-1.5 uppercase tracking-[0.15em]">
@@ -354,15 +272,8 @@
                     @endif
                 @endforeach
                 <a href="{{ route('structure') }}"
-                    class="group text-blue-600 font-bold text-lg hover:text-blue-800 mt-8 md:mt-0 flex items-center transition-colors">
+                    class="text-blue-600 font-bold text-lg mt-8 md:mt-0 flex items-center transition-colors hover:text-blue-800">
                     See Full Structure
-                    <span
-                        class="bg-blue-100 dark:bg-blue-900 p-2 rounded-full ml-3 group-hover:bg-blue-200 transition-colors">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                        </svg>
-                    </span>
                 </a>
             </div>
         </div>
@@ -372,29 +283,20 @@
         <div class="max-w-screen-xl mx-auto">
 
             <!-- Title -->
-            <div class="text-center mb-20" x-data="{ show: false }" x-intersect="show = true">
-                <div class="inline-flex items-center justify-center gap-2 mb-6">
-                    <span class="w-8 h-px bg-blue-500"></span>
-                    <span class="text-blue-600 dark:text-blue-400 text-xs font-bold tracking-[0.2em] uppercase">Community</span>
-                    <span class="w-8 h-px bg-blue-500"></span>
-                </div>
-                <h2 class="text-3xl md:text-5xl font-bold text-slate-900 dark:text-white mb-6 transition-all duration-700 transform"
-                    :class="show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'">
+            <div class="text-center mb-20">
+                <h2 class="text-3xl md:text-5xl font-bold text-slate-900 dark:text-white mb-6">
                     Voices & Messages
                 </h2>
-                <div class="w-24 h-1.5 bg-blue-500 mx-auto rounded-full mb-8 transition-all duration-700 delay-100 transform"
-                    :class="show ? 'w-24 opacity-100' : 'w-0 opacity-0'"></div>
-                <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto transition-all duration-700 delay-200 transform leading-relaxed"
-                    :class="show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'">
+                <div class="w-24 h-1.5 bg-blue-500 mx-auto rounded-full mb-8"></div>
+                <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
                     Special messages chosen by our team to highlight thoughts, appreciation, and gratitude.
                 </p>
             </div>
 
-
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
                 @foreach ($testimonials as $msg)
                     <div
-                        class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-3xl p-8 shadow-xl hover:-translate-y-2 hover:shadow-2xl transition-all duration-500">
+                        class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-3xl p-8 shadow-md">
 
                         <div class="flex items-center gap-4 mb-6">
                             <div
