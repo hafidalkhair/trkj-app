@@ -7,11 +7,6 @@
         <!-- HEADER SECTION -->
         <section class="relative pt-32 pb-8 px-6 overflow-hidden text-center" id="gallery-header">
             <div class="relative z-10 max-w-4xl mx-auto animate__animated animate__fadeInDown">
-                <div class="inline-flex items-center justify-center gap-2 mb-5">
-                    <span class="w-8 h-px bg-blue-500"></span>
-                    <span class="text-blue-600 dark:text-blue-400 text-xs font-bold tracking-[0.2em] uppercase">Our Memories</span>
-                    <span class="w-8 h-px bg-blue-500"></span>
-                </div>
                 <h1 class="text-4xl md:text-6xl font-bold text-slate-900 dark:text-white mb-4 tracking-tight">
                     Visual <span class="text-blue-500">Diaries.</span>
                 </h1>
@@ -110,11 +105,10 @@
                 <div class="grid grid-cols-2 lg:grid-cols-4 auto-rows-[160px] sm:auto-rows-[180px] lg:auto-rows-[210px] gap-4 md:gap-6 px-2">
                     <template x-for="(category, idx) in paginatedCategories" :key="category.id">
                         <div @click="openCategory(category)"
-                             class="group cursor-pointer relative overflow-hidden rounded-3xl bg-slate-200 dark:bg-slate-800 shadow-lg transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-blue-500/10"
+                             class="group cursor-pointer relative overflow-hidden rounded-3xl bg-slate-200 dark:bg-slate-800 shadow-md"
                              :class="idx === 0 ? 'col-span-2 row-span-2' : 'col-span-1 row-span-1'">
 
-                            <img :src="getCategoryCover(category)"
-                                 class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <img :src="getCategoryCover(category)" class="absolute inset-0 h-full w-full object-cover">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent"></div>
 
                             <div class="absolute top-3 right-3 bg-black/50 backdrop-blur-md border border-white/10 text-white px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider">
@@ -128,9 +122,9 @@
                                 <template x-if="idx === 0">
                                     <p class="text-slate-200 text-sm line-clamp-2 drop-shadow-sm max-w-md mb-3" x-text="category.description || 'Album Kegiatan'"></p>
                                 </template>
-                                <span class="inline-flex items-center gap-1 text-blue-300 font-bold uppercase tracking-widest transition-all duration-300"
-                                      :class="idx === 0 ? 'text-xs' : 'text-[10px] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0'">
-                                    Lihat Album <span>&rarr;</span>
+                                <span class="inline-flex items-center gap-1 text-blue-300 font-bold uppercase tracking-widest transition-opacity duration-300"
+                                      :class="idx === 0 ? 'text-xs' : 'text-[10px] opacity-0 group-hover:opacity-100'">
+                                    Lihat Album
                                 </span>
                             </div>
                         </div>
@@ -203,8 +197,7 @@
                     <template x-for="(photo, index) in paginatedPhotos" :key="photo.id">
                         <div class="group relative mb-3 md:mb-5 break-inside-avoid rounded-2xl overflow-hidden cursor-pointer bg-slate-100 dark:bg-slate-800 shadow-md hover:shadow-2xl transition-shadow duration-300"
                              @click="openSlideshow(index)">
-                            <img :src="getPhotoUrl(photo.image_path)" loading="lazy"
-                                 class="w-full h-auto block transition-transform duration-700 group-hover:scale-110">
+                            <img :src="getPhotoUrl(photo.image_path)" loading="lazy" class="w-full h-auto block">
 
                             <!-- Overlay Hover -->
                             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 md:p-5">
